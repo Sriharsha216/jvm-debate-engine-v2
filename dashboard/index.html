@@ -1,0 +1,919 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JVM Debate Engine</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f5f7fa;
+ --white:#fff;
+ --text:#293e50;
+ --muted:#748396;
+ --border:#e2e8ef;
+ --sage:#dceee6;
+ --blue:#e4edf9;
+ --lavender:#eee9f8;
+ --peach:#faeddf;
+ --accent:#478b80;
+}
+body{
+ margin:0;
+ font-family:"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+aside{
+ position:fixed;
+ inset:0 auto 0 0;
+ width:235px;
+ background:white;
+ border-right:1px solid var(--border);
+ padding:28px 18px;
+ display:flex;
+ flex-direction:column;
+}
+.logo{font-size:23px;font-weight:750}
+.logo span{color:var(--accent)}
+.subtitle{font-size:11px;color:var(--muted);margin-top:6px}
+nav{margin-top:40px}
+nav button{
+ display:block;width:100%;
+ text-align:left;border:0;
+ background:transparent;
+ color:var(--muted);
+ padding:14px 16px;
+ margin:5px 0;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:14px;
+ transition:.2s;
+}
+nav button:hover,nav button.active{
+ background:var(--sage);
+ color:#346e61;
+}
+.sidebar-footer{
+ margin-top:auto;
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.8;
+}
+main{margin-left:235px;padding:30px 36px}
+header{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:15px;margin-bottom:30px;
+}
+h1{font-size:28px;margin:0}
+h2{font-size:18px;margin:0 0 18px}
+h3{font-size:15px;margin:0 0 12px}
+p{line-height:1.7;color:var(--muted)}
+small{color:var(--muted)}
+.status{
+ background:var(--sage);
+ color:#397665;
+ padding:9px 15px;
+ border-radius:20px;
+ font-size:12px;
+}
+.page{display:none}
+.page.active{display:block}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;margin:22px 0;
+}
+.metric{
+ padding:23px;
+ border-radius:15px;
+ min-height:115px;
+}
+.metric:nth-child(4n+1){background:var(--blue)}
+.metric:nth-child(4n+2){background:var(--sage)}
+.metric:nth-child(4n+3){background:var(--lavender)}
+.metric:nth-child(4n+4){background:var(--peach)}
+.metric strong{
+ display:block;
+ font-size:27px;
+ margin-top:13px;
+ overflow-wrap:anywhere;
+}
+.panel{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:25px;
+ margin-bottom:20px;
+ box-shadow:0 5px 22px #30405006;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+textarea,select{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:14px;
+ background:#fafbfd;
+ color:var(--text);
+ font:inherit;
+ outline:none;
+}
+textarea:focus,select:focus{
+ border-color:var(--accent);
+}
+textarea{resize:vertical;min-height:125px}
+label{
+ display:block;
+ font-size:13px;
+ margin:15px 0 8px;
+}
+.primary{
+ background:var(--accent);
+ color:white;border:0;
+ padding:14px 25px;
+ border-radius:10px;
+ font:inherit;cursor:pointer;
+ margin-top:18px;
+}
+.primary:disabled{opacity:.5;cursor:wait}
+.agent{
+ border-radius:12px;
+ padding:22px;
+ min-height:210px;
+}
+.generator{background:var(--blue)}
+.reviewer{background:var(--sage)}
+.output{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.8;
+ font-size:14px;
+}
+.final{
+ border-left:4px solid var(--accent);
+}
+canvas{width:100%;height:200px}
+table{
+ width:100%;border-collapse:collapse;
+ font-size:13px;
+}
+th,td{
+ padding:14px 10px;
+ border-bottom:1px solid var(--border);
+ text-align:left;
+}
+th{color:var(--muted);background:#f8fafc}
+.table-wrap{overflow:auto}
+details{
+ padding:16px;
+ border:1px solid var(--border);
+ border-radius:10px;
+ margin:12px 0;
+}
+summary{cursor:pointer;font-weight:600}
+.warning{
+ background:var(--peach);
+ padding:14px;
+ border-radius:10px;
+ color:#91653f;
+ font-size:13px;
+ line-height:1.7;
+}
+.bar{
+ height:13px;background:#edf1f5;
+ border-radius:5px;overflow:hidden;
+ margin:8px 0 20px;
+}
+.fill{height:100%;border-radius:5px}
+.row{
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ align-items:center;
+}
+@media(max-width:1000px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ aside{position:static;width:100%}
+ nav{margin-top:15px;display:flex;overflow:auto}
+ nav button{white-space:nowrap;width:auto}
+ .sidebar-footer{display:none}
+ main{margin:0;padding:18px}
+ header{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<aside>
+ <div class="logo">JVM<span>Debate</span></div>
+ <div class="subtitle">ADAPTIVE INTELLIGENCE ENGINE</div>
+
+ <nav>
+  <button class="active" data-page="overview">Overview</button>
+  <button data-page="debate">Live Debate</button>
+  <button data-page="agents">AI Agents</button>
+  <button data-page="runtime">JVM Monitoring</button>
+    <button data-page="flight-recorder">Flight Recorder</button>
+<button data-page="benchmarks">Benchmarks</button>
+  <button data-page="validation">Validation</button>
+  <button data-page="about">About Engine</button>
+ </nav>
+
+ <div class="sidebar-footer">
+  LOCAL AI WORKSPACE<br>
+  Java / Ollama / Llama 3.2<br><br>
+  Built by Sri Harsha Nunna
+ </div>
+</aside>
+
+<main>
+<header>
+ <div>
+  <h1 id="page-title">Runtime Overview</h1>
+  <small>Resource-aware multi-agent AI system</small>
+ </div>
+ <div class="status" id="health">Connecting...</div>
+</header>
+
+<section id="overview" class="page active">
+
+ <div class="cards">
+  <div class="metric"><small>Local model</small><strong>1B</strong></div>
+  <div class="metric"><small>Engine status</small><strong id="engine-status">--</strong></div>
+  <div class="metric"><small>Benchmark runs</small><strong id="benchmark-count">--</strong></div>
+  <div class="metric"><small>Local API charges</small><strong>INR 0</strong></div>
+ </div>
+
+ <div class="panel">
+  <h2>Adaptive AI Workspace</h2>
+  <p>Generate, review and refine answers through a resource-aware Java execution engine.</p>
+  <button class="primary" onclick="navigate('debate')">Start Live Debate</button>
+ </div>
+
+ <div class="grid">
+  <div class="panel">
+   <h2>Latest Execution</h2>
+   <div id="latest">No live execution in this browser session.</div>
+  </div>
+  <div class="panel">
+   <h2>Engine Capabilities</h2>
+   <p>Adaptive token budgeting</p>
+   <p>Execution deadline management</p>
+   <p>Context overflow protection</p>
+   <p>Predictive review scheduling</p>
+   <p>Reference-based factual checks</p>
+  </div>
+ </div>
+</section>
+
+<section id="debate" class="page">
+ <div class="panel">
+  <h2>Ask Your Question</h2>
+  <textarea id="question" maxlength="4000"
+   placeholder="Enter a question about science, technology, programming or general knowledge..."></textarea>
+
+  <label>Execution Strategy</label>
+  <select id="strategy">
+   <option value="adaptive">Adaptive Debate</option>
+   <option value="single">Single Agent</option>
+   <option value="fixed">Fixed-Round Debate</option>
+  </select>
+
+  <button class="primary" id="run">Run AI Debate</button>
+  <p id="progress" role="status">Ready for inference.</p>
+ </div>
+
+ <div class="grid">
+  <div class="agent generator">
+   <h3>Agent A - Original Answer</h3>
+   <div class="output" id="generator">Waiting for question...</div>
+  </div>
+  <div class="agent reviewer">
+   <h3>Agent B - Independent Answer</h3>
+   <div class="output" id="reviewer">Waiting for question...</div>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:20px;background:#FAEDDF">
+  <h2>Comparative Review</h2>
+
+  <label>Review Verdict</label>
+  <h3 id="review-verdict">Awaiting evaluation</h3>
+
+  <label>Actual Reviewer Feedback</label>
+  <div class="output" id="review-feedback">
+    No review performed yet.
+  </div>
+
+  <label>Reviewer Proposed Answer</label>
+  <div class="output" id="review-corrected">
+    Awaiting inference.
+  </div>
+</div>
+
+<div class="panel final" style="margin-top:20px">
+  <h2>Final Answer</h2>
+  <div class="output" id="final-answer">No answer generated yet.</div>
+ </div>
+
+ <div class="cards" id="execution-metrics"></div>
+ <div class="panel">
+  <h2>Execution Decision</h2>
+  <div id="decision">Awaiting execution.</div>
+ </div>
+</section>
+
+<section id="agents" class="page">
+ <div class="grid">
+  <div class="agent generator">
+   <h2>Generator</h2>
+   <p>Produces the initial answer.</p>
+   <small>Model: llama3.2:1b</small>
+  </div>
+  <div class="agent reviewer">
+   <h2>Reviewer</h2>
+   <p>Evaluates and revises the generated answer.</p>
+   <small>Model: llama3.2:1b</small>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:20px">
+  <h2>Debate Round History</h2>
+  <div id="round-history">No rounds recorded.</div>
+ </div>
+ <div class="warning">
+ Both agents use the same local model. Agreement does not
+ establish independent factual verification.
+ </div>
+</section>
+
+<section id="runtime" class="page">
+ <div class="cards">
+  <div class="metric"><small>CPU usage</small><strong id="cpu">--</strong></div>
+  <div class="metric"><small>Heap used</small><strong id="heap">--</strong></div>
+  <div class="metric"><small>GC events</small><strong id="gc">--</strong></div>
+  <div class="metric"><small>GC time</small><strong id="gctime">--</strong></div>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <h2>CPU Utilization</h2>
+   <canvas id="cpu-chart"></canvas>
+  </div>
+  <div class="panel">
+   <h2>Heap Utilization</h2>
+   <canvas id="heap-chart"></canvas>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Runtime Information</h2>
+  <div id="runtime-info">Waiting for metrics...</div>
+  <p>Measurements describe the Java backend JVM, not the separate Ollama inference process.</p>
+ </div>
+</section>
+
+<section id="flight-recorder" class="page">
+
+ <div class="panel">
+  <h2>Java Flight Recorder</h2>
+  <p>Profile actual JVM activity during live AI inference.</p>
+
+  <textarea id="jfr-question" maxlength="4000"
+   placeholder="Enter your question to record a live AI workload..."></textarea>
+
+  <button class="primary" id="jfr-run">
+   Run Live Debate & Record
+  </button>
+
+  <p id="jfr-progress" role="status">Ready to record.</p>
+ </div>
+
+ <div class="cards" id="jfr-metrics"></div>
+
+ <div class="grid">
+
+  <div class="panel">
+   <h2>JVM Event Distribution</h2>
+   <div id="jfr-events">No recording available.</div>
+  </div>
+
+  <div class="panel">
+   <h2>Recording Information</h2>
+   <div class="output" id="jfr-info">
+    Awaiting execution.
+   </div>
+
+   <a id="jfr-download" hidden
+      class="primary"
+      style="text-decoration:none;display:none">
+      Download JFR Recording
+   </a>
+  </div>
+
+ </div>
+
+ <div class="panel final">
+  <h2>AI Generated Answer</h2>
+  <div class="output" id="jfr-answer">
+   No answer generated yet.
+  </div>
+ </div>
+
+ <div class="warning">
+  JFR records the Java backend process, not the separate
+  Ollama inference process. Recording completion does not
+  guarantee AI answer accuracy or successful review.
+ </div>
+
+</section>
+
+<section id="benchmarks" class="page">
+ <div class="panel">
+  <h2>Average Execution Latency</h2>
+  <div id="benchmark-bars">Loading benchmark data...</div>
+ </div>
+ <div class="panel">
+  <h2>Recorded Benchmark Executions</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr>
+     <th>Question</th><th>Strategy</th>
+     <th>Time</th><th>Calls</th><th>Tokens</th>
+     <th>Status</th>
+    </tr></thead>
+    <tbody id="benchmark-table"></tbody>
+   </table>
+  </div>
+ </div>
+ <div class="warning">
+ Historical benchmark from the earlier two-agent execution architecture: three questions and one run per
+ strategy per question. Latency includes timed-out runs.
+ </div>
+</section>
+
+<section id="validation" class="page">
+ <div class="panel">
+  <h2>Latest Factual Validation</h2>
+  <div id="validation-result">Run a debate to inspect its validation results.</div>
+ </div>
+ <div class="warning">
+ Reference validation currently covers three Java topics.
+ No known error detected does not mean the answer is verified.
+ </div>
+</section>
+
+<section id="about" class="page">
+ <div class="panel">
+  <h2>JVM Debate Engine</h2>
+  <p>A local, resource-aware AI debate orchestration system.</p>
+  <p>Architecture: Browser - Java HTTP Server - Adaptive Debate Engine - Ollama.</p>
+  <p>Strategies: Single, Fixed and Adaptive.</p>
+  <p>Developed by Sri Harsha Nunna, NIT Rourkela.</p>
+ </div>
+ <div class="warning">
+ Experimental research prototype. Model responses may
+ contain factual errors. No universal accuracy guarantee.
+ </div>
+</section>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"N/A").replace(
+ /[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c])
+);
+const fmt=(v,d=1)=>
+ typeof v==="number"&&Number.isFinite(v)
+ ?v.toFixed(d):"N/A";
+
+const titles={
+ overview:"Runtime Overview",
+ debate:"Live AI Debate",
+ agents:"AI Agent Workspace",
+ runtime:"JVM Runtime Monitoring",
+ benchmarks:"Performance Benchmarks",
+ "flight-recorder":"Java Flight Recorder",
+ validation:"Factual Validation",
+ about:"About the Engine"
+};
+
+function navigate(page){
+ document.querySelectorAll(".page").forEach(
+  el=>el.classList.toggle("active",el.id===page)
+ );
+ document.querySelectorAll("nav button").forEach(
+  el=>el.classList.toggle("active",el.dataset.page===page)
+ );
+ $("page-title").textContent=titles[page]; window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button").forEach(
+ b=>b.onclick=()=>navigate(b.dataset.page)
+);
+
+async function api(path,options){
+ const response=await fetch(path,options);
+ const data=await response.json();
+ if(!response.ok)
+  throw new Error(data.error||"Request failed");
+ return data;
+}
+
+async function health(){
+ try{
+  const d=await api("/api/health");
+  $("health").textContent=d.ollamaAvailable
+   ?"Local AI Online":"Ollama Unavailable";
+  $("engine-status").textContent=d.busy
+   ?"Running":d.ollamaAvailable?"Ready":"Offline";
+ }catch{
+  $("health").textContent="Backend Offline";
+  $("engine-status").textContent="Offline";
+ }
+}
+
+function cards(items){
+ return items.map(([label,value])=>`
+  <div class="metric">
+   <small>${esc(label)}</small>
+   <strong>${esc(value)}</strong>
+  </div>
+ `).join("");
+}
+
+$("run").onclick=async()=>{
+ const question=$("question").value.trim();
+ if(!question){
+  $("progress").textContent="Please enter a question.";
+  return;
+ }
+
+ $("run").disabled=true;
+ $("progress").textContent="Executing local AI inference...";
+ $("generator").textContent="Processing...";
+ $("reviewer").textContent="Awaiting independent answer...";
+ $("review-verdict").textContent="Pending";
+ $("review-feedback").textContent="Awaiting evaluation...";
+ $("review-corrected").textContent="Awaiting results...";
+ $("final-answer").textContent="Processing...";
+ $("execution-metrics").innerHTML="";
+ $("decision").textContent="Execution in progress.";
+ $("round-history").textContent="Awaiting current execution.";
+ $("validation-result").textContent="Awaiting current execution.";
+
+ const start=Date.now();
+ const timer=setInterval(()=>{
+  $("progress").textContent=
+   "Execution in progress: "+
+   Math.floor((Date.now()-start)/1000)+" seconds";
+ },1000);
+
+ try{
+  const d=await api("/api/debate",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    question,
+    strategy:$("strategy").value
+   })
+  });
+
+  const rounds=d.rounds??[];
+  const first=rounds[0];
+  const last=rounds[rounds.length-1];
+
+  $("generator").textContent=
+   first?.generator??"No completed generator round.";
+
+  $("reviewer").textContent =
+   first?.independentAnswer ||
+   "No independent answer recorded for this execution.";
+
+  $("review-verdict").textContent =
+   last?.reviewVerdict || "NOT_EXECUTED";
+
+  $("review-feedback").textContent =
+   last?.reviewFeedback ||
+   "No explicit reviewer feedback recorded.";
+
+  $("review-corrected").textContent =
+   last?.reviewer || "No completed review recorded.";
+
+  $("final-answer").textContent=d.finalAnswer;
+
+  $("execution-metrics").innerHTML=cards([
+   ["Execution time",fmt(d.latencyMs/1000,2)+"s"],
+   ["Recorded tokens",d.tokenAnalytics?.totalTokens??"N/A"],
+   ["Debate rounds",d.totalRounds],
+   ["Completed API calls",d.realApiCalls]
+  ]);
+
+  $("decision").textContent=
+   d.stopReason+" | "+d.qualityStatus;
+
+  $("latest").textContent=
+   d.strategy.toUpperCase()+" | "+
+   fmt(d.latencyMs/1000,2)+" seconds | "+
+   d.stopReason;
+
+  $("round-history").innerHTML=rounds.map(r=>`
+   <details>
+    <summary>Round ${esc(r.round)} - ${esc(r.mode)}</summary>
+    <h3>Generator</h3>
+    <div class="output">${esc(r.generator)}</div>
+    <h3>Independent Agent Answer</h3>
+    <div class="output">${esc(r.independentAnswer || "Not recorded")}</div>
+    <h3>Review Verdict</h3>
+    <div class="output">${esc(r.reviewVerdict)}</div>
+    <h3>Review Feedback</h3>
+    <div class="output">${esc(r.reviewFeedback || "Not recorded")}</div>
+    <h3>Reviewer Proposed Answer</h3>
+    <div class="output">${esc(r.reviewer)}</div>
+    <p>Decision: ${esc(r.decision)}</p>
+   </details>
+  `).join("")||"No completed rounds.";
+
+  const v=d.factualValidation;
+
+  $("validation-result").innerHTML=`
+   <h3>${esc(v?.status)}</h3>
+   ${(v?.detectedErrors??[]).map(e=>
+    `<p class="warning">${esc(e)}</p>`
+   ).join("")}
+   ${(v?.referenceFacts??[]).map(f=>
+    `<p>${esc(f)}</p>`
+   ).join("")}
+  `;
+
+  $("progress").textContent=
+   "Execution finished: "+d.stopReason;
+
+ }catch(e){
+  $("progress").textContent=e.message;
+  $("generator").textContent="Result unavailable.";
+  $("reviewer").textContent="Result unavailable.";
+ $("review-verdict").textContent="UNAVAILABLE";
+ $("review-feedback").textContent="Execution failed.";
+ $("review-corrected").textContent="Result unavailable.";
+  $("final-answer").textContent="Execution failed.";
+  $("decision").textContent="Execution failed.";
+ }finally{
+  clearInterval(timer);
+  $("run").disabled=false;
+  health();
+ }
+};
+
+$("jfr-run").onclick=async()=>{
+
+ const question=$("jfr-question").value.trim();
+
+ if(!question){
+  $("jfr-progress").textContent="Please enter a question.";
+  return;
+ }
+
+ $("jfr-run").disabled=true;
+ $("run").disabled=true;
+ $("jfr-download").hidden=true;
+ $("jfr-download").style.display="none";
+ $("jfr-metrics").innerHTML="";
+ $("jfr-events").textContent="Recording...";
+ $("jfr-info").textContent="Live execution in progress.";
+ $("jfr-answer").textContent="Generating answer...";
+
+ const start=Date.now();
+
+ $("jfr-progress").textContent="Starting live recording...";
+
+ const timer=setInterval(()=>{
+  $("jfr-progress").textContent=
+   "Recording live workload: "+
+   Math.floor((Date.now()-start)/1000)+" seconds";
+ },1000);
+
+ try{
+
+  const d=await api("/api/recording",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question})
+  });
+
+  $("jfr-metrics").innerHTML=cards([
+   ["Recording duration",fmt(d.durationMs/1000,2)+"s"],
+   ["File size",fmt(d.fileSizeKB,2)+" KB"],
+   ["Recorded events",d.totalEvents],
+   ["Completed API calls",d.debate?.realApiCalls??"N/A"]
+  ]);
+
+  const events=Object.entries(d.events??{})
+   .filter(([name,count])=>Number.isFinite(count)&&count>0)
+   .sort((a,b)=>b[1]-a[1]);
+
+  const max=Math.max(1,...events.map(e=>e[1]));
+
+  $("jfr-events").innerHTML=events.map(([name,count])=>`
+   <div class="row">
+    <small>${esc(name)}</small>
+    <strong>${esc(count)}</strong>
+   </div>
+   <div class="bar">
+    <div class="fill"
+     style="background:#78b7a3;width:${count/max*100}%">
+    </div>
+   </div>
+  `).join("")||"No events recorded.";
+
+  $("jfr-info").textContent=[
+   "Recording status: "+d.status,
+   "Execution mode: "+d.mode,
+   "Filename: "+d.filename,
+   "Strategy: "+(d.debate?.strategy??"N/A"),
+   "Stop reason: "+(d.debate?.stopReason??"N/A"),
+   "Quality status: "+(d.debate?.qualityStatus??"N/A")
+  ].join("\n\n");
+
+  $("jfr-answer").textContent=
+   d.debate?.finalAnswer??"Answer unavailable.";
+
+  if(d.filename){
+   $("jfr-download").href=
+    "/api/recordings/"+encodeURIComponent(d.filename);
+
+   $("jfr-download").download=d.filename;
+   $("jfr-download").hidden=false;
+   $("jfr-download").style.display="inline-block";
+  }
+
+  $("jfr-progress").textContent=
+   "Recording saved | AI execution: "+
+   (d.debate?.stopReason??"Unknown");
+
+ }catch(e){
+
+  $("jfr-progress").textContent=e.message;
+  $("jfr-events").textContent="Events unavailable.";
+  $("jfr-info").textContent="Recording request failed.";
+  $("jfr-answer").textContent="Answer unavailable.";
+
+ }finally{
+
+  clearInterval(timer);
+  $("jfr-run").disabled=false;
+  $("run").disabled=false;
+  health();
+
+ }
+
+};
+
+const cpuHistory=[],heapHistory=[];
+
+function draw(id,values,color){
+ const canvas=$(id);
+ const width=canvas.clientWidth;
+ if(!width)return;
+
+ const height=200;
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=width*ratio;
+ canvas.height=height*ratio;
+
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+
+ ctx.strokeStyle="#e2e8ef";
+ ctx.fillStyle="#748396";
+ ctx.font="11px Segoe UI";
+
+ for(let i=0;i<=4;i++){
+  const y=10+i*45;
+  ctx.beginPath();
+  ctx.moveTo(35,y);
+  ctx.lineTo(width,y);
+  ctx.stroke();
+  ctx.fillText((100-i*25)+"%",0,y+4);
+ }
+
+ ctx.strokeStyle=color;
+ ctx.lineWidth=2.5;
+ ctx.beginPath();
+
+ let connected=false;
+
+ values.forEach((v,i)=>{
+  if(v===null){
+   connected=false;
+   return;
+  }
+  const x=35+i*(width-40)/59;
+  const y=190-Math.max(0,Math.min(100,v))*1.8;
+
+  if(connected)ctx.lineTo(x,y);
+  else ctx.moveTo(x,y);
+  connected=true;
+ });
+
+ ctx.stroke();
+}
+
+async function metrics(){
+ try{
+  const d=await api("/api/metrics");
+
+  $("cpu").textContent=fmt(d.cpuUsage)+"%";
+  $("heap").textContent=fmt(d.heapUsedMB)+" MB";
+  $("gc").textContent=d.gcEvents??"N/A";
+  $("gctime").textContent=(d.gcTimeMs??"N/A")+" ms";
+
+  cpuHistory.push(d.cpuUsage??null);
+  heapHistory.push(d.heapUsagePercent??null);
+
+  if(cpuHistory.length>60)cpuHistory.shift();
+  if(heapHistory.length>60)heapHistory.shift();
+
+  draw("cpu-chart",cpuHistory,"#91acd3");
+  draw("heap-chart",heapHistory,"#78b7a3");
+
+  $("runtime-info").textContent=
+   "Maximum heap: "+fmt(d.heapMaxMB)+" MB | "+
+   "Available processors: "+d.availableProcessors;
+
+ }catch{
+  ["cpu","heap","gc","gctime"].forEach(
+   id=>$(id).textContent="--"
+  );
+  $("runtime-info").textContent="Metrics unavailable.";
+ }
+}
+
+async function benchmarks(){
+ try{
+  const rows=await api("/api/benchmarks");
+  $("benchmark-count").textContent=rows.length;
+
+  const groups=["single","fixed","adaptive"].map(
+   (name,i)=>{
+    const runs=rows.filter(r=>r.strategy===name);
+    return {
+     name,
+     color:["#a4bce0","#e9c4a5","#92c8b5"][i],
+     time:runs.length?runs.reduce(
+      (sum,r)=>sum+r.latencyMs/1000,0
+     )/runs.length:0
+    };
+   }
+  );
+
+  const max=Math.max(1,...groups.map(g=>g.time));
+
+  $("benchmark-bars").innerHTML=groups.map(g=>`
+   <div class="row">
+    <span>${g.name.toUpperCase()}</span>
+    <strong>${fmt(g.time,2)}s</strong>
+   </div>
+   <div class="bar">
+    <div class="fill" style="background:${g.color};
+     width:${g.time/max*100}%"></div>
+   </div>
+  `).join("");
+
+  $("benchmark-table").innerHTML=rows.map(r=>`
+   <tr>
+    <td>${esc(r.question)}</td>
+    <td>${esc(r.strategy)}</td>
+    <td>${fmt(r.latencyMs/1000,2)}s</td>
+    <td>${esc(r.apiCalls)}</td>
+    <td>${esc(r.totalTokens)}</td>
+    <td>${r.successful?"Completed":"Incomplete"}</td>
+   </tr>
+  `).join("");
+
+ }catch(e){
+  $("benchmark-bars").textContent=e.message;
+ }
+}
+
+health();
+metrics();
+benchmarks();
+
+setInterval(health,10000);
+setInterval(metrics,2000);
+</script>
+
+</body>
+</html>
+
+

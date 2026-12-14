@@ -1,0 +1,37 @@
+
+# Local backup files
+README.backup.md
+recordings/
+*.jfr
+target/
+.env
+.env.*
+
+# Temporary development backups
+*.bak
+*.backup
+*-backup
+*.backup.*
+*.log
+
+# Temporary test outputs
+/*-test.txt
+/*-debug.txt
+/live-benchmark-log.txt
+
+# Generated files
+*.class
+*.jfr
+recordings/
+target/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,308 @@
+﻿{
+    "mode":  "SIMULATION",
+    "trials":  10,
+    "results":  [
+                    {
+                        "strategy":  "SINGLE_AGENT",
+                        "rounds":  1.0,
+                        "operations":  1.0,
+                        "latencyMs":  60.62206,
+                        "heapChangeMB":  -0.7041666666666667,
+                        "gcEvents":  1,
+                        "averageF1":  0.3989278752436644,
+                        "exactMatchRate":  0.0,
+                        "contradictionRate":  0.0,
+                        "averageGeneratedWords":  5.833333333333333
+                    },
+                    {
+                        "strategy":  "FIXED_DEBATE",
+                        "rounds":  5.0,
+                        "operations":  10.0,
+                        "latencyMs":  587.9959349999998,
+                        "heapChangeMB":  0.3,
+                        "gcEvents":  0,
+                        "averageF1":  0.9871794871794872,
+                        "exactMatchRate":  0.8333333333333334,
+                        "contradictionRate":  0.0,
+                        "averageGeneratedWords":  119.83333333333333
+                    },
+                    {
+                        "strategy":  "ADAPTIVE_DEBATE",
+                        "rounds":  2.0,
+                        "operations":  4.0,
+                        "latencyMs":  217.15632999999994,
+                        "heapChangeMB":  0.08333333333333333,
+                        "gcEvents":  0,
+                        "averageF1":  0.9871794871794872,
+                        "exactMatchRate":  0.8333333333333334,
+                        "contradictionRate":  0.0,
+                        "averageGeneratedWords":  43.833333333333336
+                    }
+                ],
+    "latencyReduction":  63.068396042567876,
+    "operationReduction":  60.0,
+    "realApiCalls":  0,
+    "accuracy":  "Not evaluated",
+    "totalQuestions":  6,
+    "totalExecutions":  180,
+    "questionResults":  [
+                            {
+                                "id":  "Q01",
+                                "category":  "Java",
+                                "question":  "Do virtual threads always improve performance?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  103.63396,
+                                                    "heapChangeMB":  -4.225,
+                                                    "gcEvents":  1,
+                                                    "averageF1":  0.31578947368421056,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  4.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  984.26206,
+                                                    "heapChangeMB":  0.2,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  121.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  282.78035,
+                                                    "heapChangeMB":  0.1,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  43.0
+                                                }
+                                            ]
+                            },
+                            {
+                                "id":  "Q02",
+                                "category":  "Data Structures",
+                                "question":  "What is binary search time complexity?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  53.034349999999996,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.6666666666666667,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  6.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  500.8192,
+                                                    "heapChangeMB":  0.4,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.9230769230769231,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  105.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  191.84037999999998,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.9230769230769231,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  39.0
+                                                }
+                                            ]
+                            },
+                            {
+                                "id":  "Q03",
+                                "category":  "Operating Systems",
+                                "question":  "What causes deadlock?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  48.72988,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.29999999999999993,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  7.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  499.94978999999995,
+                                                    "heapChangeMB":  0.4,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  142.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  209.17334,
+                                                    "heapChangeMB":  0.1,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  52.0
+                                                }
+                                            ]
+                            },
+                            {
+                                "id":  "Q04",
+                                "category":  "Database",
+                                "question":  "What is a primary key?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  49.92089,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.44444444444444453,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  6.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  509.4951900000001,
+                                                    "heapChangeMB":  0.3,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  114.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  207.55286,
+                                                    "heapChangeMB":  0.1,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  42.0
+                                                }
+                                            ]
+                            },
+                            {
+                                "id":  "Q05",
+                                "category":  "Networking",
+                                "question":  "What is the difference between TCP and UDP?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  49.99817,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.22222222222222227,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  6.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  502.08947,
+                                                    "heapChangeMB":  0.2,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  123.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  205.54633000000004,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  45.0
+                                                }
+                                            ]
+                            },
+                            {
+                                "id":  "Q06",
+                                "category":  "JVM",
+                                "question":  "Does garbage collection prevent all memory leaks?",
+                                "results":  [
+                                                {
+                                                    "strategy":  "SINGLE_AGENT",
+                                                    "rounds":  1.0,
+                                                    "operations":  1.0,
+                                                    "latencyMs":  58.41510999999999,
+                                                    "heapChangeMB":  0.0,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  0.44444444444444453,
+                                                    "exactMatchRate":  0.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  6.0
+                                                },
+                                                {
+                                                    "strategy":  "FIXED_DEBATE",
+                                                    "rounds":  5.0,
+                                                    "operations":  10.0,
+                                                    "latencyMs":  531.3599,
+                                                    "heapChangeMB":  0.3,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  114.0
+                                                },
+                                                {
+                                                    "strategy":  "ADAPTIVE_DEBATE",
+                                                    "rounds":  2.0,
+                                                    "operations":  4.0,
+                                                    "latencyMs":  206.04472,
+                                                    "heapChangeMB":  0.2,
+                                                    "gcEvents":  0,
+                                                    "averageF1":  1.0,
+                                                    "exactMatchRate":  1.0,
+                                                    "contradictionRate":  0.0,
+                                                    "averageGeneratedWords":  42.0
+                                                }
+                                            ]
+                            }
+                        ]
+}

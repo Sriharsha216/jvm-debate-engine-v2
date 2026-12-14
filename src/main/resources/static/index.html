@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JVM Debate Engine</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">JD</div>
+            <div>
+                <h2>JVM Debate</h2>
+                <span>ADAPTIVE AI ENGINE</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="overview">
+                Overview
+            </button>
+
+            <button class="nav-item" data-page="debate">
+                AI Debate
+            </button>
+
+            <button class="nav-item" data-page="monitor">
+                JVM Monitor
+            </button>
+
+            <button class="nav-item" data-page="recorder">
+                Flight Recorder
+            </button>
+
+            <button class="nav-item" data-page="benchmark">
+                Benchmarks
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                Settings
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <div>
+                <strong id="serverStatus">Connecting</strong>
+                <p>Java Runtime Environment</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">INTELLIGENCE / PERFORMANCE</span>
+                <h1 id="pageTitle">System Overview</h1>
+            </div>
+
+            <div class="header-actions">
+                <span class="mode-badge">Simulation Mode</span>
+                <span class="version-badge" id="javaVersion">
+                    Detecting Java...
+                </span>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+
+        <section class="page active" id="overview">
+
+            <div class="hero">
+                <div>
+                    <span class="eyebrow">ADAPTIVE INTELLIGENCE</span>
+                    <h2>Intelligence meets runtime performance.</h2>
+                    <p>
+                        A JVM-aware multi-agent debate system
+                        with adaptive execution and runtime telemetry.
+                    </p>
+
+                    <button class="primary-button" data-target="debate">
+                        Open Debate Workspace
+                    </button>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="core">JVM</div>
+                </div>
+            </div>
+
+            <div class="metric-grid">
+
+                <article class="metric-card">
+                    <span>PROCESS CPU</span>
+                    <h2 id="cpuValue">--%</h2>
+                    <p>Live JVM utilization</p>
+                </article>
+
+                <article class="metric-card">
+                    <span>HEAP MEMORY</span>
+                    <h2 id="heapValue">-- MB</h2>
+                    <p id="heapLimit">Maximum heap --</p>
+                </article>
+
+                <article class="metric-card">
+                    <span>LATENCY REDUCTION</span>
+                    <h2 id="latencyReductionValue">--%</h2>
+                    <p>Latest simulation benchmark</p>
+                </article>
+
+                <article class="metric-card">
+                    <span>OPERATION REDUCTION</span>
+                    <h2 id="operationReductionValue">--%</h2>
+                    <p>Latest simulation benchmark</p>
+                </article>
+
+            </div>
+
+            <div class="panel-grid">
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Runtime Telemetry</h3>
+                            <p>Live CPU and heap utilization</p>
+                        </div>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+
+                    <canvas id="telemetryChart"></canvas>
+
+                    <div class="chart-legend">
+                        <span>CPU utilization</span>
+                        <span>Heap utilization</span>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>System Architecture</h3>
+
+                    <div class="architecture">
+                        <div class="architecture-node">User Request</div>
+                        <div class="connector"></div>
+                        <div class="architecture-node">Debate Engine</div>
+                        <div class="connector"></div>
+
+                        <div class="architecture-agents">
+                            <div>Gemini</div>
+                            <div>Nemotron</div>
+                        </div>
+
+                        <p>Planned live AI providers</p>
+
+                        <div class="connector"></div>
+                        <div class="architecture-node">Adaptive Controller</div>
+                        <div class="connector"></div>
+                        <div class="architecture-node">JMX + JFR</div>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- DEBATE -->
+
+        <section class="page" id="debate">
+
+            <article class="panel">
+
+                <h3>AI Debate Workspace</h3>
+                <p>Test adaptive multi-agent orchestration.</p>
+
+                <label for="question">Enter your question</label>
+
+                <textarea id="question" rows="5"
+                    placeholder="Try: What is binary search time complexity?"></textarea>
+
+                <div class="form-actions">
+
+                    <select id="strategy">
+                        <option value="adaptive">Adaptive Debate</option>
+                        <option value="fixed">Fixed Debate</option>
+                        <option value="single">Single Agent</option>
+                    </select>
+
+                    <button class="primary-button" id="startDebate" disabled>
+                        Start Debate
+                    </button>
+
+                </div>
+
+                <p>Simulation mode. Six predefined benchmark questions are supported.</p>
+
+            </article>
+
+            <div class="panel-grid">
+
+                <article class="panel agent-panel">
+                    <span class="agent-label">GENERATOR</span>
+                    <h3>Gemini (Simulated)</h3>
+                    <div id="generatorOutput">
+                        Waiting for debate session.
+                    </div>
+                </article>
+
+                <article class="panel agent-panel">
+                    <span class="agent-label">REVIEWER</span>
+                    <h3>Nemotron (Simulated)</h3>
+                    <div id="reviewerOutput">
+                        Waiting for debate session.
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="panel">
+                <h3>Adaptive Decision Log</h3>
+                <div id="decisionLog">No active session.</div>
+            </article>
+
+            <article class="panel">
+                <h3>Final Answer</h3>
+                <div id="finalAnswer">No answer generated.</div>
+            </article>
+
+        </section>
+
+        <!-- JVM MONITOR -->
+
+        <section class="page" id="monitor">
+
+            <div class="metric-grid">
+
+                <article class="metric-card">
+                    <span>CPU UTILIZATION</span>
+                    <h2 id="monitorCpu">--%</h2>
+                </article>
+
+                <article class="metric-card">
+                    <span>HEAP UTILIZATION</span>
+                    <h2 id="monitorHeap">--%</h2>
+                </article>
+
+                <article class="metric-card">
+                    <span>PLATFORM THREADS</span>
+                    <h2 id="threadCount">--</h2>
+                </article>
+
+                <article class="metric-card">
+                    <span>GC EVENTS</span>
+                    <h2 id="gcCount">--</h2>
+                </article>
+
+            </div>
+
+            <article class="panel">
+                <h3>Live Performance Monitor</h3>
+                <canvas id="monitorChart"></canvas>
+            </article>
+
+            <article class="panel">
+                <h3>Garbage Collection</h3>
+                <p>Cumulative collection time</p>
+                <h2 id="gcTime">-- ms</h2>
+            </article>
+
+        </section>
+
+        <!-- FLIGHT RECORDER -->
+
+        <section class="page" id="recorder">
+
+            <article class="panel">
+
+                <span class="eyebrow">JAVA FLIGHT RECORDER</span>
+                <h3>Runtime Event Analysis</h3>
+
+                <p>
+                    Start a recording to capture actual JVM runtime events.
+                </p>
+
+                
+
+                
+
+                <button class="primary-button" id="startRecording" disabled>
+                    Start New Recording
+                </button>
+
+                <p>Capture actual JVM runtime events using Java Flight Recorder.</p>
+
+            </article>
+
+        </section>
+
+        <!-- BENCHMARK -->
+
+        <section class="page" id="benchmark">
+
+            <article class="panel">
+
+                <h3>Execution Strategy Comparison</h3>
+
+                <p>
+                    Compare execution strategies using scripted workloads.
+                    Six questions with ten trials per question and strategy.
+                </p>
+
+                
+
+                <canvas id="benchmarkChart"></canvas>
+
+                <button class="primary-button" id="runBenchmark" disabled>
+                    Run New Benchmark
+                </button>
+
+                <p>
+                    Simulation benchmark. Actual AI accuracy has not been evaluated.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- SETTINGS -->
+
+        <section class="page" id="settings">
+
+            <article class="panel">
+
+                <h3>Engine Configuration</h3>
+
+                <table>
+                    <tbody>
+                        <tr><td>Execution Mode</td><td>Simulation</td></tr>
+                        <tr><td>Maximum Rounds</td><td>5</td></tr>
+                        <tr><td>Disagreement Threshold</td><td>15%</td></tr>
+                        <tr><td>CPU Optimization Threshold</td><td>75%</td></tr>
+                        <tr><td>Heap Optimization Threshold</td><td>70%</td></tr>
+                        <tr><td>Heap Stop Threshold</td><td>90%</td></tr>
+                        <tr><td>Backend</td><td>Java HTTP Server</td></tr>
+                        <tr><td>Concurrency</td><td>Virtual Threads</td></tr>
+                    </tbody>
+                </table>
+
+            </article>
+
+        </section>
+
+        <footer>
+            <span>JVM Debate Engine &copy; 2026</span>
+            <span>Java Runtime Intelligence</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
